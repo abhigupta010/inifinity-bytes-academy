@@ -1,8 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 import {
+  Alert,
   Box,
   Button,
   Checkbox,
@@ -21,6 +24,10 @@ import {
 } from "../schemas/auth.schema";
 
 export default function LoginForm() {
+  const router = useRouter();
+
+  const [errorMessage, setErrorMessage] = useState("");
+
   const {
     register,
     handleSubmit,
@@ -37,16 +44,57 @@ export default function LoginForm() {
   });
 
   const onSubmit = async (data: LoginFormData) => {
-    // Better Auth integration will come later.
-    console.log(data);
+    try {
+      setErrorMessage("");
+
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          email: data.email.trim().toLowerCase(),
+          password: data.password,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        setErrorMessage(result.message || "Invalid email or password");
+        return;
+      }
+
+      // Redirect according to user role
+      if (result.user.role === "ADMIN") {
+        router.replace("/admin");
+      } else if (result.user.role === "TEACHER") {
+        router.replace("/teacher");
+      } else {
+        router.replace("/student");
+      }
+
+      router.refresh();
+
+    } catch (error) {
+      console.error("Login error:", error);
+
+      setErrorMessage("Unable to login. Please try again.");
+
+    }
   };
 
   return (
-    <Box
-      component="form"
-      onSubmit={handleSubmit(onSubmit)}
-    >
+    <Box component="form" onSubmit={handleSubmit(onSubmit)}>
       <Stack spacing={2.5}>
+
+        {errorMessage && (
+          <Alert severity="error">
+            {errorMessage}
+          </Alert>
+        )}
+
         <TextField
           label="Email address"
           type="email"
@@ -106,6 +154,7 @@ export default function LoginForm() {
         >
           {isSubmitting ? "Signing in..." : "Sign in"}
         </Button>
+
       </Stack>
     </Box>
   );

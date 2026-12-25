@@ -14,7 +14,6 @@ function hashToken(token: string) {
 
 // Create session
 export async function createSession(userId: string) {
-
   const token = randomBytes(32).toString("hex");
 
   const hashedToken = hashToken(token);
@@ -44,7 +43,6 @@ export async function createSession(userId: string) {
 
 // Get current session
 export async function getSession() {
-
   const cookieStore = await cookies();
 
   const token = cookieStore.get(SESSION_COOKIE)?.value;
@@ -64,11 +62,38 @@ export async function getSession() {
     },
   });
 
-  if (!session || session.expiresAt <= new Date()) {
+  if (!session) {
+    cookieStore.delete(SESSION_COOKIE);
     return null;
   }
 
-  if (!session.user.isActive || !session.user.isApproved) {
+  // Check session expiration
+  if (session.expiresAt <= new Date()) {
+    await prisma.session.delete({
+      where: {
+        id: session.id,
+      },
+    });
+
+    cookieStore.delete(SESSION_COOKIE);
+    return null;
+  }
+
+  // Check user account status
+  const user = session.user;
+
+  if (
+    !user.isActive ||
+    !user.emailVerified ||
+    user.approvalStatus !== "APPROVED"
+  ) {
+    await prisma.session.delete({
+      where: {
+        id: session.id,
+      },
+    });
+
+    cookieStore.delete(SESSION_COOKIE);
     return null;
   }
 
@@ -77,7 +102,6 @@ export async function getSession() {
 
 // Delete session
 export async function deleteSession() {
-
   const cookieStore = await cookies();
 
   const token = cookieStore.get(SESSION_COOKIE)?.value;

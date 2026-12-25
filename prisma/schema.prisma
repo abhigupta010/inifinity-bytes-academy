@@ -23,32 +23,50 @@ enum ApprovalStatus {
 }
 
 model User {
-  id            String         @id @default(cuid())
-  firstName     String
-  lastName      String
-  email         String         @unique
-  phone         String?        @unique
-  password      String
-
-  role          UserRole       @default(STUDENT)
-
-  emailVerified Boolean        @default(false)
-  approvalStatus ApprovalStatus @default(PENDING)
-
-  isActive      Boolean        @default(true)
-
+  id              String         @id @default(cuid())
+  studentId String? @unique
+  firstName       String
+  lastName        String
+  email           String         @unique
+  phone           String?        @unique
+  password        String
+  role            UserRole       @default(STUDENT)
+  emailVerified   Boolean        @default(false)
+  approvalStatus  ApprovalStatus @default(PENDING)
+  isActive        Boolean        @default(true)
   rejectionReason String?
-  reviewedAt    DateTime?
+  reviewedAt      DateTime?
 
-  sessions      Session[]
-  emailOtps     EmailOtp[]
+  sessions                  Session[]
+  emailOtps                 EmailOtp[]
+  passwordResetOtps         PasswordResetOtp[]
+  emailVerificationTokens   EmailVerificationToken[]
+  passwordSetupTokens       PasswordSetupToken[]
 
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([role])
   @@index([approvalStatus])
   @@map("users")
+}
+
+// Password reset OTP
+model PasswordResetOtp {
+  id        String    @id @default(cuid())
+  userId    String
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int       @default(0)
+  usedAt    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_reset_otps")
 }
 
 // Authentication sessions
@@ -58,7 +76,7 @@ model Session {
   userId    String
   expiresAt DateTime
 
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
 
@@ -69,18 +87,60 @@ model Session {
 
 // Email OTP verification
 model EmailOtp {
-  id        String   @id @default(cuid())
-  userId    String
-  codeHash  String
-  expiresAt DateTime
-  attempts  Int      @default(0)
+  id         String    @id @default(cuid())
+  userId     String
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
   verifiedAt DateTime?
 
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
 
   @@index([userId])
   @@index([expiresAt])
   @@map("email_otps")
+}
+
+// Secure email verification links
+model EmailVerificationToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("email_verification_tokens")
+}
+
+// Secure password setup tokens for invited students
+model PasswordSetupToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_setup_tokens")
+}
+
+model StudentIdSequence {
+  id        Int      @id @default(1)
+  nextValue Int      @default(1001)
+  updatedAt DateTime @updatedAt
+
+  @@map("student_id_sequence")
 }

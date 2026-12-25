@@ -25,72 +25,72 @@ export default function RegisterForm() {
 
   const [serverError, setServerError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-const {
-  register,
-  handleSubmit,
-  formState: {
-    errors,
-    isSubmitting,
-  },
-} = useForm<RegisterFormData>({
-  resolver: zodResolver(registerSchema),
-  defaultValues: {
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    role: "STUDENT",
-    password: "",
-    confirmPassword: "",
-  },
-});
+  const {
+    register,
+    handleSubmit,
+    formState: {
+      errors,
+      isSubmitting,
+    },
+  } = useForm<RegisterFormData>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      phone: "",
+      role: "STUDENT",
+      password: "",
+      confirmPassword: "",
+    },
+  });
 
-const onSubmit = async (data: RegisterFormData) => {
-  setServerError(null);
-  setSuccessMessage(null);
+  const onSubmit = async (data: RegisterFormData) => {
+    setServerError(null);
+    setSuccessMessage(null);
 
-  try {
-    const response = await fetch("/api/auth/register", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        firstName: data.firstName.trim(),
-        lastName: data.lastName.trim(),
-        email: data.email.trim().toLowerCase(),
-        phone: data.phone.trim(),
-        password: data.password,
-        role: data.role,
-      }),
-    });
+    try {
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          firstName: data.firstName.trim(),
+          lastName: data.lastName.trim(),
+          email: data.email.trim().toLowerCase(),
+          phone: data.phone.trim(),
+          password: data.password,
+          role: data.role,
+        }),
+      });
 
-    const result = await response.json();
+      const result = await response.json();
 
-    if (!response.ok) {
-      setServerError(
-        result.message ||
+      if (!response.ok) {
+        setServerError(
+          result.message ||
           result.error ||
           "Account creation failed. Please try again."
+        );
+        return;
+      }
+
+      setSuccessMessage(
+        result.message ||
+        "Registration successful! Please verify your email."
       );
-      return;
+
+      router.push(`/verify-email?email=${encodeURIComponent(data.email.trim().toLowerCase())}`);
+
+    } catch (error) {
+      console.error("Registration error:", error);
+
+      setServerError(
+        "Something went wrong. Please try again later."
+      );
     }
-
-   setSuccessMessage(
-  result.message ||
-    "Registration successful! Please verify your email."
-);
-
-    router.push(`/verify-email?email=${encodeURIComponent(data.email.trim().toLowerCase())}`);
-
-  } catch (error) {
-    console.error("Registration error:", error);
-
-    setServerError(
-      "Something went wrong. Please try again later."
-    );
-  }
-};
+  };
 
   return (
     <Box component="form" onSubmit={handleSubmit(onSubmit)}>
@@ -155,14 +155,16 @@ const onSubmit = async (data: RegisterFormData) => {
         />
 
         {/* Role */}
+        {/* Role */}
         <TextField
           select
           label="Register as"
           fullWidth
-          disabled={isSubmitting}
           error={Boolean(errors.role)}
           helperText={errors.role?.message}
           {...register("role")}
+          defaultValue="STUDENT"
+          disabled={isSubmitting}
         >
           <MenuItem value="STUDENT">
             Student

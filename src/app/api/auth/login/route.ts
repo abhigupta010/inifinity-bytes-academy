@@ -5,14 +5,12 @@ import { createSession } from "@/lib/session";
 import { z } from "zod";
 
 const loginSchema = z.object({
-  email: z.string().email(),
+  email: z.string().email().transform((value) => value.trim().toLowerCase()),
   password: z.string().min(1),
 });
 
 export async function POST(request: NextRequest) {
-
   try {
-
     const body = await request.json();
 
     const validation = loginSchema.safeParse(body);
@@ -68,11 +66,31 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!user.isApproved) {
+    if (!user.emailVerified) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Please verify your email before logging in",
+        },
+        { status: 403 }
+      );
+    }
+
+    if (user.approvalStatus === "PENDING") {
       return NextResponse.json(
         {
           success: false,
           message: "Your account is waiting for admin approval",
+        },
+        { status: 403 }
+      );
+    }
+
+    if (user.approvalStatus === "REJECTED") {
+      return NextResponse.json(
+        {
+          success: false,
+          message: user.rejectionReason || "Your account registration was rejected",
         },
         { status: 403 }
       );
@@ -85,14 +103,14 @@ export async function POST(request: NextRequest) {
       message: "Login successful",
       user: {
         id: user.id,
-        name: user.name,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        name: `${user.firstName} ${user.lastName}`,
         email: user.email,
         role: user.role,
       },
     });
-
   } catch (error) {
-
     console.error("Login error:", error);
 
     return NextResponse.json(

@@ -47,6 +47,11 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
+ * Model PasswordResetOtp
+ * 
+ */
+export type PasswordResetOtp = Prisma.PasswordResetOtpModel
+/**
  * Model Session
  * 
  */
@@ -56,3 +61,13 @@ export type Session = Prisma.SessionModel
  * 
  */
 export type EmailOtp = Prisma.EmailOtpModel
+/**
+ * Model EmailVerificationToken
+ * 
+ */
+export type EmailVerificationToken = Prisma.EmailVerificationTokenModel
+/**
+ * Model PasswordSetupToken
+ * 
+ */
+export type PasswordSetupToken = Prisma.PasswordSetupTokenModel
