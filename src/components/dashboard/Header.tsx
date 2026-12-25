@@ -32,6 +32,7 @@ interface UserProfile {
   lastName: string;
   name: string;
   role: string;
+  studentId: string | null;
 }
 
 export default function Header({ onMenuClick }: HeaderProps) {
@@ -86,6 +87,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
               result.user.name ||
               `${result.user.firstName} ${result.user.lastName}`,
             role: result.user.role,
+            studentId: result.user.studentId ?? null,
           });
         }
       } catch (error) {
@@ -205,6 +207,16 @@ export default function Header({ onMenuClick }: HeaderProps) {
             <Typography fontSize={13} fontWeight={700}>
               {profileName}
             </Typography>
+
+            {isStudent && user?.studentId && (
+              <Typography
+                fontSize={10}
+                fontWeight={600}
+                color="#2563EB"
+              >
+                {user.studentId}
+              </Typography>
+            )}
 
             <Typography fontSize={11} color="#64748B">
               {profileRole}

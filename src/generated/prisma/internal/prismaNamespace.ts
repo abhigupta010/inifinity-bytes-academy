@@ -402,7 +402,8 @@ export const ModelName = {
   Session: 'Session',
   EmailOtp: 'EmailOtp',
   EmailVerificationToken: 'EmailVerificationToken',
-  PasswordSetupToken: 'PasswordSetupToken'
+  PasswordSetupToken: 'PasswordSetupToken',
+  StudentIdSequence: 'StudentIdSequence'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "passwordResetOtp" | "session" | "emailOtp" | "emailVerificationToken" | "passwordSetupToken"
+    modelProps: "user" | "passwordResetOtp" | "session" | "emailOtp" | "emailVerificationToken" | "passwordSetupToken" | "studentIdSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -866,6 +867,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    StudentIdSequence: {
+      payload: Prisma.$StudentIdSequencePayload<ExtArgs>
+      fields: Prisma.StudentIdSequenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StudentIdSequenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentIdSequencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StudentIdSequenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentIdSequencePayload>
+        }
+        findFirst: {
+          args: Prisma.StudentIdSequenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentIdSequencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StudentIdSequenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentIdSequencePayload>
+        }
+        findMany: {
+          args: Prisma.StudentIdSequenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentIdSequencePayload>[]
+        }
+        create: {
+          args: Prisma.StudentIdSequenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentIdSequencePayload>
+        }
+        createMany: {
+          args: Prisma.StudentIdSequenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StudentIdSequenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentIdSequencePayload>[]
+        }
+        delete: {
+          args: Prisma.StudentIdSequenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentIdSequencePayload>
+        }
+        update: {
+          args: Prisma.StudentIdSequenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentIdSequencePayload>
+        }
+        deleteMany: {
+          args: Prisma.StudentIdSequenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StudentIdSequenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StudentIdSequenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentIdSequencePayload>[]
+        }
+        upsert: {
+          args: Prisma.StudentIdSequenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentIdSequencePayload>
+        }
+        aggregate: {
+          args: Prisma.StudentIdSequenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStudentIdSequence>
+        }
+        groupBy: {
+          args: Prisma.StudentIdSequenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudentIdSequenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StudentIdSequenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudentIdSequenceCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -907,6 +982,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const UserScalarFieldEnum = {
   id: 'id',
+  studentId: 'studentId',
   firstName: 'firstName',
   lastName: 'lastName',
   email: 'email',
@@ -984,6 +1060,15 @@ export const PasswordSetupTokenScalarFieldEnum = {
 } as const
 
 export type PasswordSetupTokenScalarFieldEnum = (typeof PasswordSetupTokenScalarFieldEnum)[keyof typeof PasswordSetupTokenScalarFieldEnum]
+
+
+export const StudentIdSequenceScalarFieldEnum = {
+  id: 'id',
+  nextValue: 'nextValue',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudentIdSequenceScalarFieldEnum = (typeof StudentIdSequenceScalarFieldEnum)[keyof typeof StudentIdSequenceScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1263,6 +1348,7 @@ export type GlobalOmitConfig = {
   emailOtp?: Prisma.EmailOtpOmit
   emailVerificationToken?: Prisma.EmailVerificationTokenOmit
   passwordSetupToken?: Prisma.PasswordSetupTokenOmit
+  studentIdSequence?: Prisma.StudentIdSequenceOmit
 }
 
 /* Types for Logging */

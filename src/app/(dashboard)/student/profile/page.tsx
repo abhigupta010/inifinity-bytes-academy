@@ -27,12 +27,14 @@ import {
   Pencil,
   Save,
   X,
+  IdCard,
 } from "lucide-react";
 
 import { z } from "zod";
 
 interface StudentProfile {
   id: string;
+  studentId: string | null;
   firstName: string;
   lastName: string;
   name: string;
@@ -326,6 +328,17 @@ export default function StudentProfilePage() {
                 Student
               </Typography>
 
+              {profile.studentId && (
+                <Chip
+                  icon={<IdCard size={16} />}
+                  label={profile.studentId}
+                  color="primary"
+                  variant="outlined"
+                  size="small"
+                  sx={{ mt: 1 }}
+                />
+              )}
+
               <Box display="flex" gap={1} mt={1.5} flexWrap="wrap">
                 <Chip
                   icon={<ShieldCheck size={15} />}
@@ -372,6 +385,18 @@ export default function StudentProfilePage() {
           </Box>
 
           <Grid container spacing={3}>
+            {/* Student ID */}
+
+            <Grid size={{ xs: 12, sm: 6 }}>
+              <ProfileField
+                icon={<IdCard size={18} />}
+                label="Student ID"
+                value={profile.studentId || "Not assigned yet"}
+              />
+            </Grid>
+
+            {/* First Name */}
+
             <Grid size={{ xs: 12, sm: 6 }}>
               {editing ? (
                 <TextField
@@ -392,6 +417,8 @@ export default function StudentProfilePage() {
                 />
               )}
             </Grid>
+
+            {/* Last Name */}
 
             <Grid size={{ xs: 12, sm: 6 }}>
               {editing ? (
@@ -414,6 +441,8 @@ export default function StudentProfilePage() {
               )}
             </Grid>
 
+            {/* Email */}
+
             <Grid size={{ xs: 12, sm: 6 }}>
               <ProfileField
                 icon={<Mail size={18} />}
@@ -421,6 +450,8 @@ export default function StudentProfilePage() {
                 value={profile.email}
               />
             </Grid>
+
+            {/* Phone */}
 
             <Grid size={{ xs: 12, sm: 6 }}>
               {editing ? (
@@ -432,7 +463,9 @@ export default function StudentProfilePage() {
                     handleChange("phone", e.target.value)
                   }
                   error={!!errors.phone}
-                  helperText={errors.phone || "Enter 10-digit mobile number"}
+                  helperText={
+                    errors.phone || "Enter 10-digit mobile number"
+                  }
                   inputProps={{ maxLength: 10 }}
                 />
               ) : (
@@ -444,6 +477,8 @@ export default function StudentProfilePage() {
               )}
             </Grid>
 
+            {/* Account Role */}
+
             <Grid size={{ xs: 12, sm: 6 }}>
               <ProfileField
                 icon={<GraduationCap size={18} />}
@@ -451,6 +486,8 @@ export default function StudentProfilePage() {
                 value={profile.role}
               />
             </Grid>
+
+            {/* Registration Date */}
 
             <Grid size={{ xs: 12, sm: 6 }}>
               <ProfileField

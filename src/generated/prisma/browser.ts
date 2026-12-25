@@ -47,3 +47,8 @@ export type EmailVerificationToken = Prisma.EmailVerificationTokenModel
  * 
  */
 export type PasswordSetupToken = Prisma.PasswordSetupTokenModel
+/**
+ * Model StudentIdSequence
+ * 
+ */
+export type StudentIdSequence = Prisma.StudentIdSequenceModel

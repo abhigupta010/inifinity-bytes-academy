@@ -56,7 +56,8 @@ export const ModelName = {
   Session: 'Session',
   EmailOtp: 'EmailOtp',
   EmailVerificationToken: 'EmailVerificationToken',
-  PasswordSetupToken: 'PasswordSetupToken'
+  PasswordSetupToken: 'PasswordSetupToken',
+  StudentIdSequence: 'StudentIdSequence'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -77,6 +78,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const UserScalarFieldEnum = {
   id: 'id',
+  studentId: 'studentId',
   firstName: 'firstName',
   lastName: 'lastName',
   email: 'email',
@@ -154,6 +156,15 @@ export const PasswordSetupTokenScalarFieldEnum = {
 } as const
 
 export type PasswordSetupTokenScalarFieldEnum = (typeof PasswordSetupTokenScalarFieldEnum)[keyof typeof PasswordSetupTokenScalarFieldEnum]
+
+
+export const StudentIdSequenceScalarFieldEnum = {
+  id: 'id',
+  nextValue: 'nextValue',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudentIdSequenceScalarFieldEnum = (typeof StudentIdSequenceScalarFieldEnum)[keyof typeof StudentIdSequenceScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
+import DashboardLoader from "@/components/common/DashboardLoader";
 import { getCurrentUser } from "@/lib/auth";
 
 async function StudentAuthLayout({
@@ -11,9 +12,7 @@ async function StudentAuthLayout({
 }) {
   const user = await getCurrentUser();
 
-  if (!user) {
-    redirect("/login");
-  }
+  if (!user) redirect("/login");
 
   if (user.role !== "STUDENT") {
     redirect("/unauthorized");
@@ -28,7 +27,7 @@ export default function StudentLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Suspense fallback={<div>Loading student dashboard...</div>}>
+    <Suspense fallback={<DashboardLoader />}>
       <StudentAuthLayout>{children}</StudentAuthLayout>
     </Suspense>
   );

@@ -26,6 +26,7 @@ export type AggregateUser = {
 
 export type UserMinAggregateOutputType = {
   id: string | null
+  studentId: string | null
   firstName: string | null
   lastName: string | null
   email: string | null
@@ -43,6 +44,7 @@ export type UserMinAggregateOutputType = {
 
 export type UserMaxAggregateOutputType = {
   id: string | null
+  studentId: string | null
   firstName: string | null
   lastName: string | null
   email: string | null
@@ -60,6 +62,7 @@ export type UserMaxAggregateOutputType = {
 
 export type UserCountAggregateOutputType = {
   id: number
+  studentId: number
   firstName: number
   lastName: number
   email: number
@@ -79,6 +82,7 @@ export type UserCountAggregateOutputType = {
 
 export type UserMinAggregateInputType = {
   id?: true
+  studentId?: true
   firstName?: true
   lastName?: true
   email?: true
@@ -96,6 +100,7 @@ export type UserMinAggregateInputType = {
 
 export type UserMaxAggregateInputType = {
   id?: true
+  studentId?: true
   firstName?: true
   lastName?: true
   email?: true
@@ -113,6 +118,7 @@ export type UserMaxAggregateInputType = {
 
 export type UserCountAggregateInputType = {
   id?: true
+  studentId?: true
   firstName?: true
   lastName?: true
   email?: true
@@ -203,6 +209,7 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type UserGroupByOutputType = {
   id: string
+  studentId: string | null
   firstName: string
   lastName: string
   email: string
@@ -241,6 +248,7 @@ export type UserWhereInput = {
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   id?: Prisma.StringFilter<"User"> | string
+  studentId?: Prisma.StringNullableFilter<"User"> | string | null
   firstName?: Prisma.StringFilter<"User"> | string
   lastName?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
@@ -263,6 +271,7 @@ export type UserWhereInput = {
 
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  studentId?: Prisma.SortOrderInput | Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -285,6 +294,7 @@ export type UserOrderByWithRelationInput = {
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  studentId?: string
   email?: string
   phone?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
@@ -306,10 +316,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   passwordResetOtps?: Prisma.PasswordResetOtpListRelationFilter
   emailVerificationTokens?: Prisma.EmailVerificationTokenListRelationFilter
   passwordSetupTokens?: Prisma.PasswordSetupTokenListRelationFilter
-}, "id" | "email" | "phone">
+}, "id" | "studentId" | "email" | "phone">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  studentId?: Prisma.SortOrderInput | Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -333,6 +344,7 @@ export type UserScalarWhereWithAggregatesInput = {
   OR?: Prisma.UserScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
+  studentId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   firstName?: Prisma.StringWithAggregatesFilter<"User"> | string
   lastName?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
@@ -350,6 +362,7 @@ export type UserScalarWhereWithAggregatesInput = {
 
 export type UserCreateInput = {
   id?: string
+  studentId?: string | null
   firstName: string
   lastName: string
   email: string
@@ -372,6 +385,7 @@ export type UserCreateInput = {
 
 export type UserUncheckedCreateInput = {
   id?: string
+  studentId?: string | null
   firstName: string
   lastName: string
   email: string
@@ -394,6 +408,7 @@ export type UserUncheckedCreateInput = {
 
 export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -416,6 +431,7 @@ export type UserUpdateInput = {
 
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -438,6 +454,7 @@ export type UserUncheckedUpdateInput = {
 
 export type UserCreateManyInput = {
   id?: string
+  studentId?: string | null
   firstName: string
   lastName: string
   email: string
@@ -455,6 +472,7 @@ export type UserCreateManyInput = {
 
 export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -472,6 +490,7 @@ export type UserUpdateManyMutationInput = {
 
 export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -489,6 +508,7 @@ export type UserUncheckedUpdateManyInput = {
 
 export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  studentId?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -506,6 +526,7 @@ export type UserCountOrderByAggregateInput = {
 
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  studentId?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -523,6 +544,7 @@ export type UserMaxOrderByAggregateInput = {
 
 export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  studentId?: Prisma.SortOrder
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -643,6 +665,7 @@ export type UserUpdateOneRequiredWithoutPasswordSetupTokensNestedInput = {
 
 export type UserCreateWithoutPasswordResetOtpsInput = {
   id?: string
+  studentId?: string | null
   firstName: string
   lastName: string
   email: string
@@ -664,6 +687,7 @@ export type UserCreateWithoutPasswordResetOtpsInput = {
 
 export type UserUncheckedCreateWithoutPasswordResetOtpsInput = {
   id?: string
+  studentId?: string | null
   firstName: string
   lastName: string
   email: string
@@ -701,6 +725,7 @@ export type UserUpdateToOneWithWhereWithoutPasswordResetOtpsInput = {
 
 export type UserUpdateWithoutPasswordResetOtpsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -722,6 +747,7 @@ export type UserUpdateWithoutPasswordResetOtpsInput = {
 
 export type UserUncheckedUpdateWithoutPasswordResetOtpsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -743,6 +769,7 @@ export type UserUncheckedUpdateWithoutPasswordResetOtpsInput = {
 
 export type UserCreateWithoutSessionsInput = {
   id?: string
+  studentId?: string | null
   firstName: string
   lastName: string
   email: string
@@ -764,6 +791,7 @@ export type UserCreateWithoutSessionsInput = {
 
 export type UserUncheckedCreateWithoutSessionsInput = {
   id?: string
+  studentId?: string | null
   firstName: string
   lastName: string
   email: string
@@ -801,6 +829,7 @@ export type UserUpdateToOneWithWhereWithoutSessionsInput = {
 
 export type UserUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -822,6 +851,7 @@ export type UserUpdateWithoutSessionsInput = {
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -843,6 +873,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
 
 export type UserCreateWithoutEmailOtpsInput = {
   id?: string
+  studentId?: string | null
   firstName: string
   lastName: string
   email: string
@@ -864,6 +895,7 @@ export type UserCreateWithoutEmailOtpsInput = {
 
 export type UserUncheckedCreateWithoutEmailOtpsInput = {
   id?: string
+  studentId?: string | null
   firstName: string
   lastName: string
   email: string
@@ -901,6 +933,7 @@ export type UserUpdateToOneWithWhereWithoutEmailOtpsInput = {
 
 export type UserUpdateWithoutEmailOtpsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -922,6 +955,7 @@ export type UserUpdateWithoutEmailOtpsInput = {
 
 export type UserUncheckedUpdateWithoutEmailOtpsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -943,6 +977,7 @@ export type UserUncheckedUpdateWithoutEmailOtpsInput = {
 
 export type UserCreateWithoutEmailVerificationTokensInput = {
   id?: string
+  studentId?: string | null
   firstName: string
   lastName: string
   email: string
@@ -964,6 +999,7 @@ export type UserCreateWithoutEmailVerificationTokensInput = {
 
 export type UserUncheckedCreateWithoutEmailVerificationTokensInput = {
   id?: string
+  studentId?: string | null
   firstName: string
   lastName: string
   email: string
@@ -1001,6 +1037,7 @@ export type UserUpdateToOneWithWhereWithoutEmailVerificationTokensInput = {
 
 export type UserUpdateWithoutEmailVerificationTokensInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1022,6 +1059,7 @@ export type UserUpdateWithoutEmailVerificationTokensInput = {
 
 export type UserUncheckedUpdateWithoutEmailVerificationTokensInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1043,6 +1081,7 @@ export type UserUncheckedUpdateWithoutEmailVerificationTokensInput = {
 
 export type UserCreateWithoutPasswordSetupTokensInput = {
   id?: string
+  studentId?: string | null
   firstName: string
   lastName: string
   email: string
@@ -1064,6 +1103,7 @@ export type UserCreateWithoutPasswordSetupTokensInput = {
 
 export type UserUncheckedCreateWithoutPasswordSetupTokensInput = {
   id?: string
+  studentId?: string | null
   firstName: string
   lastName: string
   email: string
@@ -1101,6 +1141,7 @@ export type UserUpdateToOneWithWhereWithoutPasswordSetupTokensInput = {
 
 export type UserUpdateWithoutPasswordSetupTokensInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1122,6 +1163,7 @@ export type UserUpdateWithoutPasswordSetupTokensInput = {
 
 export type UserUncheckedUpdateWithoutPasswordSetupTokensInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1210,6 +1252,7 @@ export type UserCountOutputTypeCountPasswordSetupTokensArgs<ExtArgs extends runt
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  studentId?: boolean
   firstName?: boolean
   lastName?: boolean
   email?: boolean
@@ -1233,6 +1276,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  studentId?: boolean
   firstName?: boolean
   lastName?: boolean
   email?: boolean
@@ -1250,6 +1294,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  studentId?: boolean
   firstName?: boolean
   lastName?: boolean
   email?: boolean
@@ -1267,6 +1312,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type UserSelectScalar = {
   id?: boolean
+  studentId?: boolean
   firstName?: boolean
   lastName?: boolean
   email?: boolean
@@ -1282,7 +1328,7 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "email" | "phone" | "password" | "role" | "emailVerified" | "approvalStatus" | "isActive" | "rejectionReason" | "reviewedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studentId" | "firstName" | "lastName" | "email" | "phone" | "password" | "role" | "emailVerified" | "approvalStatus" | "isActive" | "rejectionReason" | "reviewedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   emailOtps?: boolean | Prisma.User$emailOtpsArgs<ExtArgs>
@@ -1305,6 +1351,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    studentId: string | null
     firstName: string
     lastName: string
     email: string
@@ -1747,6 +1794,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
+  readonly studentId: Prisma.FieldRef<"User", 'String'>
   readonly firstName: Prisma.FieldRef<"User", 'String'>
   readonly lastName: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>

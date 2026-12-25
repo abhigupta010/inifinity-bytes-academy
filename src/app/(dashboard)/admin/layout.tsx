@@ -5,7 +5,6 @@ import { Box } from "@mui/material";
 import Header from "@/components/dashboard/Header";
 import Sidebar from "@/components/dashboard/Sidebar";
 
-
 interface DashboardLayoutProps {
   children: React.ReactNode;
 }
@@ -38,9 +37,7 @@ export default function DashboardLayout({
           flexDirection: "column",
         }}
       >
-        <Header
-          onMenuClick={() => setMobileOpen(true)}
-        />
+        <Header onMenuClick={() => setMobileOpen(true)} />
 
         <Box
           sx={{

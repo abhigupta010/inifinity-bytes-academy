@@ -21,6 +21,7 @@ export async function GET() {
       success: true,
       user: {
         id: user.id,
+        studentId: user.studentId,
         firstName: user.firstName,
         lastName: user.lastName,
         name: `${user.firstName} ${user.lastName}`,
