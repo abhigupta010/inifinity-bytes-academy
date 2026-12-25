@@ -18,17 +18,17 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
- * Model student_profiles
+ * Model User
  * 
  */
-export type student_profiles = Prisma.student_profilesModel
+export type User = Prisma.UserModel
 /**
- * Model teacher_profiles
+ * Model Session
  * 
  */
-export type teacher_profiles = Prisma.teacher_profilesModel
+export type Session = Prisma.SessionModel
 /**
- * Model users
- * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * Model EmailOtp
+ * 
  */
-export type users = Prisma.usersModel
+export type EmailOtp = Prisma.EmailOtpModel

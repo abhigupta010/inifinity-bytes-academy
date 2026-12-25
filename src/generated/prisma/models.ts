@@ -8,7 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/student_profiles'
-export type * from './models/teacher_profiles'
-export type * from './models/users'
+export type * from './models/User'
+export type * from './models/Session'
+export type * from './models/EmailOtp'
 export type * from './commonInputTypes'

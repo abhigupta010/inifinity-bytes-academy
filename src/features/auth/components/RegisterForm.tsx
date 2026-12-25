@@ -6,6 +6,7 @@ import {
   MenuItem,
   Stack,
   TextField,
+  Alert,
 } from "@mui/material";
 
 import { useForm } from "react-hook-form";
@@ -19,70 +20,94 @@ import {
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { Alert } from "@mui/material";
-
-import { authClient } from "@/lib/auth-client";
-
 export default function RegisterForm() {
-  const {
-    register,
-    handleSubmit,
-    formState: {
-      errors,
-      isSubmitting,
-    },
-  } = useForm<RegisterFormData>({
-    resolver: zodResolver(registerSchema),
-
-    defaultValues: {
-      firstName: "",
-      lastName: "",
-      email: "",
-      phone: "",
-      role: "STUDENT",
-      password: "",
-      confirmPassword: "",
-    },
-  });
   const router = useRouter();
 
-  const [serverError, setServerError] =
-    useState<string | null>(null);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+const {
+  register,
+  handleSubmit,
+  formState: {
+    errors,
+    isSubmitting,
+  },
+} = useForm<RegisterFormData>({
+  resolver: zodResolver(registerSchema),
+  defaultValues: {
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    role: "STUDENT",
+    password: "",
+    confirmPassword: "",
+  },
+});
 
-  const onSubmit = async (data: RegisterFormData) => {
-    setServerError(null);
+const onSubmit = async (data: RegisterFormData) => {
+  setServerError(null);
+  setSuccessMessage(null);
 
-    const result = await authClient.signUp.email({
-      name: `${data.firstName} ${data.lastName}`.trim(),
-      email: data.email,
-      password: data.password,
-      phone: data.phone,
-      role: data.role,
+  try {
+    const response = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        firstName: data.firstName.trim(),
+        lastName: data.lastName.trim(),
+        email: data.email.trim().toLowerCase(),
+        phone: data.phone.trim(),
+        password: data.password,
+        role: data.role,
+      }),
     });
 
-    if (result.error) {
-      setServerError(
-        result.error.message ??
-        "Account creation failed. Please try again."
-      );
+    const result = await response.json();
 
+    if (!response.ok) {
+      setServerError(
+        result.message ||
+          result.error ||
+          "Account creation failed. Please try again."
+      );
       return;
     }
 
-    router.push("/pending-approval");
-  };
-  return (
+   setSuccessMessage(
+  result.message ||
+    "Registration successful! Please verify your email."
+);
 
-    <Box
-      component="form"
-      onSubmit={handleSubmit(onSubmit)}
-    >
-      {serverError && (
-        <Alert severity="error">
-          {serverError}
-        </Alert>
-      )}
+    router.push(`/verify-email?email=${encodeURIComponent(data.email.trim().toLowerCase())}`);
+
+  } catch (error) {
+    console.error("Registration error:", error);
+
+    setServerError(
+      "Something went wrong. Please try again later."
+    );
+  }
+};
+
+  return (
+    <Box component="form" onSubmit={handleSubmit(onSubmit)}>
       <Stack spacing={2.5}>
+        {serverError && (
+          <Alert severity="error">
+            {serverError}
+          </Alert>
+        )}
+
+        {successMessage && (
+          <Alert severity="success">
+            {successMessage}
+          </Alert>
+        )}
+
+        {/* First Name & Last Name */}
         <Box
           sx={{
             display: "grid",
@@ -95,6 +120,7 @@ export default function RegisterForm() {
         >
           <TextField
             label="First name"
+            fullWidth
             error={Boolean(errors.firstName)}
             helperText={errors.firstName?.message}
             {...register("firstName")}
@@ -102,31 +128,38 @@ export default function RegisterForm() {
 
           <TextField
             label="Last name"
+            fullWidth
             error={Boolean(errors.lastName)}
             helperText={errors.lastName?.message}
             {...register("lastName")}
           />
         </Box>
 
+        {/* Email */}
         <TextField
           label="Email address"
           type="email"
+          fullWidth
           error={Boolean(errors.email)}
           helperText={errors.email?.message}
           {...register("email")}
         />
 
+        {/* Phone */}
         <TextField
           label="Phone number"
+          fullWidth
           error={Boolean(errors.phone)}
           helperText={errors.phone?.message}
           {...register("phone")}
         />
 
+        {/* Role */}
         <TextField
           select
           label="Register as"
-          defaultValue="STUDENT"
+          fullWidth
+          disabled={isSubmitting}
           error={Boolean(errors.role)}
           helperText={errors.role?.message}
           {...register("role")}
@@ -140,6 +173,7 @@ export default function RegisterForm() {
           </MenuItem>
         </TextField>
 
+        {/* Password & Confirm Password */}
         <Box
           sx={{
             display: "grid",
@@ -153,6 +187,7 @@ export default function RegisterForm() {
           <TextField
             label="Password"
             type="password"
+            fullWidth
             error={Boolean(errors.password)}
             helperText={errors.password?.message}
             {...register("password")}
@@ -161,12 +196,14 @@ export default function RegisterForm() {
           <TextField
             label="Confirm password"
             type="password"
+            fullWidth
             error={Boolean(errors.confirmPassword)}
             helperText={errors.confirmPassword?.message}
             {...register("confirmPassword")}
           />
         </Box>
 
+        {/* Submit */}
         <Button
           type="submit"
           variant="contained"

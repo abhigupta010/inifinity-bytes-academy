@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// User roles
+enum UserRole {
+  ADMIN
+  RECEPTIONIST
+  TEACHER
+  STUDENT
+}
+
+// Account approval status
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id            String         @id @default(cuid())
+  firstName     String
+  lastName      String
+  email         String         @unique
+  phone         String?        @unique
+  password      String
+
+  role          UserRole       @default(STUDENT)
+
+  emailVerified Boolean        @default(false)
+  approvalStatus ApprovalStatus @default(PENDING)
+
+  isActive      Boolean        @default(true)
+
+  rejectionReason String?
+  reviewedAt    DateTime?
+
+  sessions      Session[]
+  emailOtps     EmailOtp[]
+
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([role])
+  @@index([approvalStatus])
+  @@map("users")
+}
+
+// Authentication sessions
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+// Email OTP verification
+model EmailOtp {
+  id        String   @id @default(cuid())
+  userId    String
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  verifiedAt DateTime?
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("email_otps")
+}

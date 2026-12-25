@@ -51,9 +51,9 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  student_profiles: 'student_profiles',
-  teacher_profiles: 'teacher_profiles',
-  users: 'users'
+  User: 'User',
+  Session: 'Session',
+  EmailOtp: 'EmailOtp'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -72,47 +72,48 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const Student_profilesScalarFieldEnum = {
-  address: 'address',
-  admissionNo: 'admissionNo',
-  createdAt: 'createdAt',
-  dateOfBirth: 'dateOfBirth',
+export const UserScalarFieldEnum = {
   id: 'id',
-  updatedAt: 'updatedAt',
-  userId: 'userId'
-} as const
-
-export type Student_profilesScalarFieldEnum = (typeof Student_profilesScalarFieldEnum)[keyof typeof Student_profilesScalarFieldEnum]
-
-
-export const Teacher_profilesScalarFieldEnum = {
-  createdAt: 'createdAt',
-  employeeNo: 'employeeNo',
-  id: 'id',
-  joinedAt: 'joinedAt',
-  qualification: 'qualification',
-  specialization: 'specialization',
-  updatedAt: 'updatedAt',
-  userId: 'userId'
-} as const
-
-export type Teacher_profilesScalarFieldEnum = (typeof Teacher_profilesScalarFieldEnum)[keyof typeof Teacher_profilesScalarFieldEnum]
-
-
-export const UsersScalarFieldEnum = {
-  accountStatus: 'accountStatus',
-  createdAt: 'createdAt',
+  firstName: 'firstName',
+  lastName: 'lastName',
   email: 'email',
-  emailVerified: 'emailVerified',
-  id: 'id',
-  image: 'image',
-  name: 'name',
   phone: 'phone',
+  password: 'password',
   role: 'role',
+  emailVerified: 'emailVerified',
+  approvalStatus: 'approvalStatus',
+  isActive: 'isActive',
+  rejectionReason: 'rejectionReason',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const SessionScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  userId: 'userId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const EmailOtpScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  codeHash: 'codeHash',
+  expiresAt: 'expiresAt',
+  attempts: 'attempts',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type EmailOtpScalarFieldEnum = (typeof EmailOtpScalarFieldEnum)[keyof typeof EmailOtpScalarFieldEnum]
 
 
 export const SortOrder = {

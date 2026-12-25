@@ -31,8 +31,8 @@ export * from "./enums"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Student_profiles
- * const student_profiles = await prisma.student_profiles.findMany()
+ * // Fetch zero or more Users
+ * const users = await prisma.user.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -42,17 +42,17 @@ export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts exten
 export { Prisma }
 
 /**
- * Model student_profiles
+ * Model User
  * 
  */
-export type student_profiles = Prisma.student_profilesModel
+export type User = Prisma.UserModel
 /**
- * Model teacher_profiles
+ * Model Session
  * 
  */
-export type teacher_profiles = Prisma.teacher_profilesModel
+export type Session = Prisma.SessionModel
 /**
- * Model users
- * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * Model EmailOtp
+ * 
  */
-export type users = Prisma.usersModel
+export type EmailOtp = Prisma.EmailOtpModel
