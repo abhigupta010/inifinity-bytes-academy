@@ -447,14 +447,6 @@ export type PasswordResetOtpUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.PasswordResetOtpScalarWhereInput | Prisma.PasswordResetOtpScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type PasswordResetOtpCreateWithoutUserInput = {
   id?: string
   codeHash: string

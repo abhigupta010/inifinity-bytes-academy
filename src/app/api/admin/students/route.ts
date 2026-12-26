@@ -15,9 +15,7 @@ const studentSchema = z.object({
 });
 
 function hashToken(token: string) {
-  return createHash("sha256")
-    .update(token)
-    .digest("hex");
+  return createHash("sha256").update(token).digest("hex");
 }
 
 // GET: Fetch students with search, filter and pagination
@@ -65,6 +63,12 @@ export async function GET(request: NextRequest) {
     if (search) {
       where.OR = [
         {
+          studentId: {
+            contains: search,
+            mode: "insensitive",
+          },
+        },
+        {
           firstName: {
             contains: search,
             mode: "insensitive",
@@ -95,6 +99,7 @@ export async function GET(request: NextRequest) {
         where,
         select: {
           id: true,
+          studentId: true,
           firstName: true,
           lastName: true,
           email: true,
@@ -204,7 +209,8 @@ export async function POST(request: NextRequest) {
     // Verification link expires in 30 minutes
     const expiresAt = new Date(Date.now() + 30 * 60 * 1000);
 
-    // Create approved but unverified student
+    // Create approved but unverified student.
+    // Student ID is assigned through the approval workflow.
     const student = await prisma.user.create({
       data: {
         firstName,
@@ -226,6 +232,7 @@ export async function POST(request: NextRequest) {
       },
       select: {
         id: true,
+        studentId: true,
         firstName: true,
         lastName: true,
         email: true,
@@ -254,7 +261,6 @@ export async function POST(request: NextRequest) {
         verificationUrl.toString()
       );
     } catch (emailError) {
-      // Delete account and associated token if email delivery fails
       await prisma.user.delete({
         where: { id: student.id },
       });

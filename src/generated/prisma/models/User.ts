@@ -267,6 +267,9 @@ export type UserWhereInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpListRelationFilter
   emailVerificationTokens?: Prisma.EmailVerificationTokenListRelationFilter
   passwordSetupTokens?: Prisma.PasswordSetupTokenListRelationFilter
+  teachingBatches?: Prisma.BatchListRelationFilter
+  enrollments?: Prisma.StudentBatchListRelationFilter
+  markedAttendances?: Prisma.AttendanceListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -290,6 +293,9 @@ export type UserOrderByWithRelationInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpOrderByRelationAggregateInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenOrderByRelationAggregateInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenOrderByRelationAggregateInput
+  teachingBatches?: Prisma.BatchOrderByRelationAggregateInput
+  enrollments?: Prisma.StudentBatchOrderByRelationAggregateInput
+  markedAttendances?: Prisma.AttendanceOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -316,6 +322,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   passwordResetOtps?: Prisma.PasswordResetOtpListRelationFilter
   emailVerificationTokens?: Prisma.EmailVerificationTokenListRelationFilter
   passwordSetupTokens?: Prisma.PasswordSetupTokenListRelationFilter
+  teachingBatches?: Prisma.BatchListRelationFilter
+  enrollments?: Prisma.StudentBatchListRelationFilter
+  markedAttendances?: Prisma.AttendanceListRelationFilter
 }, "id" | "studentId" | "email" | "phone">
 
 export type UserOrderByWithAggregationInput = {
@@ -381,6 +390,9 @@ export type UserCreateInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpCreateNestedManyWithoutUserInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -404,6 +416,9 @@ export type UserUncheckedCreateInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpUncheckedCreateNestedManyWithoutUserInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchUncheckedCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchUncheckedCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
 }
 
 export type UserUpdateInput = {
@@ -427,6 +442,9 @@ export type UserUpdateInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpUpdateManyWithoutUserNestedInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -450,6 +468,9 @@ export type UserUncheckedUpdateInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpUncheckedUpdateManyWithoutUserNestedInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUncheckedUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUncheckedUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -560,6 +581,11 @@ export type UserMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
+}
+
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
@@ -591,6 +617,50 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type UserCreateNestedOneWithoutTeachingBatchesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeachingBatchesInput, Prisma.UserUncheckedCreateWithoutTeachingBatchesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeachingBatchesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutTeachingBatchesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeachingBatchesInput, Prisma.UserUncheckedCreateWithoutTeachingBatchesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeachingBatchesInput
+  upsert?: Prisma.UserUpsertWithoutTeachingBatchesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeachingBatchesInput, Prisma.UserUpdateWithoutTeachingBatchesInput>, Prisma.UserUncheckedUpdateWithoutTeachingBatchesInput>
+}
+
+export type UserCreateNestedOneWithoutEnrollmentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEnrollmentsInput, Prisma.UserUncheckedCreateWithoutEnrollmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEnrollmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutEnrollmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEnrollmentsInput, Prisma.UserUncheckedCreateWithoutEnrollmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEnrollmentsInput
+  upsert?: Prisma.UserUpsertWithoutEnrollmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEnrollmentsInput, Prisma.UserUpdateWithoutEnrollmentsInput>, Prisma.UserUncheckedUpdateWithoutEnrollmentsInput>
+}
+
+export type UserCreateNestedOneWithoutMarkedAttendancesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMarkedAttendancesInput, Prisma.UserUncheckedCreateWithoutMarkedAttendancesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMarkedAttendancesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMarkedAttendancesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMarkedAttendancesInput, Prisma.UserUncheckedCreateWithoutMarkedAttendancesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMarkedAttendancesInput
+  upsert?: Prisma.UserUpsertWithoutMarkedAttendancesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMarkedAttendancesInput, Prisma.UserUpdateWithoutMarkedAttendancesInput>, Prisma.UserUncheckedUpdateWithoutMarkedAttendancesInput>
 }
 
 export type UserCreateNestedOneWithoutPasswordResetOtpsInput = {
@@ -663,6 +733,354 @@ export type UserUpdateOneRequiredWithoutPasswordSetupTokensNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPasswordSetupTokensInput, Prisma.UserUpdateWithoutPasswordSetupTokensInput>, Prisma.UserUncheckedUpdateWithoutPasswordSetupTokensInput>
 }
 
+export type UserCreateWithoutTeachingBatchesInput = {
+  id?: string
+  studentId?: string | null
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  password: string
+  role?: $Enums.UserRole
+  emailVerified?: boolean
+  approvalStatus?: $Enums.ApprovalStatus
+  isActive?: boolean
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailOtps?: Prisma.EmailOtpCreateNestedManyWithoutUserInput
+  passwordResetOtps?: Prisma.PasswordResetOtpCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  passwordSetupTokens?: Prisma.PasswordSetupTokenCreateNestedManyWithoutUserInput
+  enrollments?: Prisma.StudentBatchCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
+}
+
+export type UserUncheckedCreateWithoutTeachingBatchesInput = {
+  id?: string
+  studentId?: string | null
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  password: string
+  role?: $Enums.UserRole
+  emailVerified?: boolean
+  approvalStatus?: $Enums.ApprovalStatus
+  isActive?: boolean
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailOtps?: Prisma.EmailOtpUncheckedCreateNestedManyWithoutUserInput
+  passwordResetOtps?: Prisma.PasswordResetOtpUncheckedCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedCreateNestedManyWithoutUserInput
+  enrollments?: Prisma.StudentBatchUncheckedCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
+}
+
+export type UserCreateOrConnectWithoutTeachingBatchesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeachingBatchesInput, Prisma.UserUncheckedCreateWithoutTeachingBatchesInput>
+}
+
+export type UserUpsertWithoutTeachingBatchesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTeachingBatchesInput, Prisma.UserUncheckedUpdateWithoutTeachingBatchesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeachingBatchesInput, Prisma.UserUncheckedCreateWithoutTeachingBatchesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTeachingBatchesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTeachingBatchesInput, Prisma.UserUncheckedUpdateWithoutTeachingBatchesInput>
+}
+
+export type UserUpdateWithoutTeachingBatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailOtps?: Prisma.EmailOtpUpdateManyWithoutUserNestedInput
+  passwordResetOtps?: Prisma.PasswordResetOtpUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  passwordSetupTokens?: Prisma.PasswordSetupTokenUpdateManyWithoutUserNestedInput
+  enrollments?: Prisma.StudentBatchUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTeachingBatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailOtps?: Prisma.EmailOtpUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetOtps?: Prisma.PasswordResetOtpUncheckedUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedUpdateManyWithoutUserNestedInput
+  enrollments?: Prisma.StudentBatchUncheckedUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
+}
+
+export type UserCreateWithoutEnrollmentsInput = {
+  id?: string
+  studentId?: string | null
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  password: string
+  role?: $Enums.UserRole
+  emailVerified?: boolean
+  approvalStatus?: $Enums.ApprovalStatus
+  isActive?: boolean
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailOtps?: Prisma.EmailOtpCreateNestedManyWithoutUserInput
+  passwordResetOtps?: Prisma.PasswordResetOtpCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  passwordSetupTokens?: Prisma.PasswordSetupTokenCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchCreateNestedManyWithoutTeacherInput
+  markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
+}
+
+export type UserUncheckedCreateWithoutEnrollmentsInput = {
+  id?: string
+  studentId?: string | null
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  password: string
+  role?: $Enums.UserRole
+  emailVerified?: boolean
+  approvalStatus?: $Enums.ApprovalStatus
+  isActive?: boolean
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailOtps?: Prisma.EmailOtpUncheckedCreateNestedManyWithoutUserInput
+  passwordResetOtps?: Prisma.PasswordResetOtpUncheckedCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchUncheckedCreateNestedManyWithoutTeacherInput
+  markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
+}
+
+export type UserCreateOrConnectWithoutEnrollmentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutEnrollmentsInput, Prisma.UserUncheckedCreateWithoutEnrollmentsInput>
+}
+
+export type UserUpsertWithoutEnrollmentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutEnrollmentsInput, Prisma.UserUncheckedUpdateWithoutEnrollmentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutEnrollmentsInput, Prisma.UserUncheckedCreateWithoutEnrollmentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutEnrollmentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutEnrollmentsInput, Prisma.UserUncheckedUpdateWithoutEnrollmentsInput>
+}
+
+export type UserUpdateWithoutEnrollmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailOtps?: Prisma.EmailOtpUpdateManyWithoutUserNestedInput
+  passwordResetOtps?: Prisma.PasswordResetOtpUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  passwordSetupTokens?: Prisma.PasswordSetupTokenUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUpdateManyWithoutTeacherNestedInput
+  markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutEnrollmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailOtps?: Prisma.EmailOtpUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetOtps?: Prisma.PasswordResetOtpUncheckedUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUncheckedUpdateManyWithoutTeacherNestedInput
+  markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
+}
+
+export type UserCreateWithoutMarkedAttendancesInput = {
+  id?: string
+  studentId?: string | null
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  password: string
+  role?: $Enums.UserRole
+  emailVerified?: boolean
+  approvalStatus?: $Enums.ApprovalStatus
+  isActive?: boolean
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailOtps?: Prisma.EmailOtpCreateNestedManyWithoutUserInput
+  passwordResetOtps?: Prisma.PasswordResetOtpCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  passwordSetupTokens?: Prisma.PasswordSetupTokenCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchCreateNestedManyWithoutStudentInput
+}
+
+export type UserUncheckedCreateWithoutMarkedAttendancesInput = {
+  id?: string
+  studentId?: string | null
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  password: string
+  role?: $Enums.UserRole
+  emailVerified?: boolean
+  approvalStatus?: $Enums.ApprovalStatus
+  isActive?: boolean
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailOtps?: Prisma.EmailOtpUncheckedCreateNestedManyWithoutUserInput
+  passwordResetOtps?: Prisma.PasswordResetOtpUncheckedCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchUncheckedCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type UserCreateOrConnectWithoutMarkedAttendancesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMarkedAttendancesInput, Prisma.UserUncheckedCreateWithoutMarkedAttendancesInput>
+}
+
+export type UserUpsertWithoutMarkedAttendancesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMarkedAttendancesInput, Prisma.UserUncheckedUpdateWithoutMarkedAttendancesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMarkedAttendancesInput, Prisma.UserUncheckedCreateWithoutMarkedAttendancesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMarkedAttendancesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMarkedAttendancesInput, Prisma.UserUncheckedUpdateWithoutMarkedAttendancesInput>
+}
+
+export type UserUpdateWithoutMarkedAttendancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailOtps?: Prisma.EmailOtpUpdateManyWithoutUserNestedInput
+  passwordResetOtps?: Prisma.PasswordResetOtpUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  passwordSetupTokens?: Prisma.PasswordSetupTokenUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMarkedAttendancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailOtps?: Prisma.EmailOtpUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetOtps?: Prisma.PasswordResetOtpUncheckedUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUncheckedUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUncheckedUpdateManyWithoutStudentNestedInput
+}
+
 export type UserCreateWithoutPasswordResetOtpsInput = {
   id?: string
   studentId?: string | null
@@ -683,6 +1101,9 @@ export type UserCreateWithoutPasswordResetOtpsInput = {
   emailOtps?: Prisma.EmailOtpCreateNestedManyWithoutUserInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetOtpsInput = {
@@ -705,6 +1126,9 @@ export type UserUncheckedCreateWithoutPasswordResetOtpsInput = {
   emailOtps?: Prisma.EmailOtpUncheckedCreateNestedManyWithoutUserInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchUncheckedCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchUncheckedCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetOtpsInput = {
@@ -743,6 +1167,9 @@ export type UserUpdateWithoutPasswordResetOtpsInput = {
   emailOtps?: Prisma.EmailOtpUpdateManyWithoutUserNestedInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetOtpsInput = {
@@ -765,6 +1192,9 @@ export type UserUncheckedUpdateWithoutPasswordResetOtpsInput = {
   emailOtps?: Prisma.EmailOtpUncheckedUpdateManyWithoutUserNestedInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUncheckedUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUncheckedUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -787,6 +1217,9 @@ export type UserCreateWithoutSessionsInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpCreateNestedManyWithoutUserInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -809,6 +1242,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpUncheckedCreateNestedManyWithoutUserInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchUncheckedCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchUncheckedCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -847,6 +1283,9 @@ export type UserUpdateWithoutSessionsInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpUpdateManyWithoutUserNestedInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -869,6 +1308,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpUncheckedUpdateManyWithoutUserNestedInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUncheckedUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUncheckedUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
 }
 
 export type UserCreateWithoutEmailOtpsInput = {
@@ -891,6 +1333,9 @@ export type UserCreateWithoutEmailOtpsInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpCreateNestedManyWithoutUserInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
 }
 
 export type UserUncheckedCreateWithoutEmailOtpsInput = {
@@ -913,6 +1358,9 @@ export type UserUncheckedCreateWithoutEmailOtpsInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpUncheckedCreateNestedManyWithoutUserInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchUncheckedCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchUncheckedCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
 }
 
 export type UserCreateOrConnectWithoutEmailOtpsInput = {
@@ -951,6 +1399,9 @@ export type UserUpdateWithoutEmailOtpsInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpUpdateManyWithoutUserNestedInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailOtpsInput = {
@@ -973,6 +1424,9 @@ export type UserUncheckedUpdateWithoutEmailOtpsInput = {
   passwordResetOtps?: Prisma.PasswordResetOtpUncheckedUpdateManyWithoutUserNestedInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUncheckedUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUncheckedUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
 }
 
 export type UserCreateWithoutEmailVerificationTokensInput = {
@@ -995,6 +1449,9 @@ export type UserCreateWithoutEmailVerificationTokensInput = {
   emailOtps?: Prisma.EmailOtpCreateNestedManyWithoutUserInput
   passwordResetOtps?: Prisma.PasswordResetOtpCreateNestedManyWithoutUserInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
 }
 
 export type UserUncheckedCreateWithoutEmailVerificationTokensInput = {
@@ -1017,6 +1474,9 @@ export type UserUncheckedCreateWithoutEmailVerificationTokensInput = {
   emailOtps?: Prisma.EmailOtpUncheckedCreateNestedManyWithoutUserInput
   passwordResetOtps?: Prisma.PasswordResetOtpUncheckedCreateNestedManyWithoutUserInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchUncheckedCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchUncheckedCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
 }
 
 export type UserCreateOrConnectWithoutEmailVerificationTokensInput = {
@@ -1055,6 +1515,9 @@ export type UserUpdateWithoutEmailVerificationTokensInput = {
   emailOtps?: Prisma.EmailOtpUpdateManyWithoutUserNestedInput
   passwordResetOtps?: Prisma.PasswordResetOtpUpdateManyWithoutUserNestedInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailVerificationTokensInput = {
@@ -1077,6 +1540,9 @@ export type UserUncheckedUpdateWithoutEmailVerificationTokensInput = {
   emailOtps?: Prisma.EmailOtpUncheckedUpdateManyWithoutUserNestedInput
   passwordResetOtps?: Prisma.PasswordResetOtpUncheckedUpdateManyWithoutUserNestedInput
   passwordSetupTokens?: Prisma.PasswordSetupTokenUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUncheckedUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUncheckedUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
 }
 
 export type UserCreateWithoutPasswordSetupTokensInput = {
@@ -1099,6 +1565,9 @@ export type UserCreateWithoutPasswordSetupTokensInput = {
   emailOtps?: Prisma.EmailOtpCreateNestedManyWithoutUserInput
   passwordResetOtps?: Prisma.PasswordResetOtpCreateNestedManyWithoutUserInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
 }
 
 export type UserUncheckedCreateWithoutPasswordSetupTokensInput = {
@@ -1121,6 +1590,9 @@ export type UserUncheckedCreateWithoutPasswordSetupTokensInput = {
   emailOtps?: Prisma.EmailOtpUncheckedCreateNestedManyWithoutUserInput
   passwordResetOtps?: Prisma.PasswordResetOtpUncheckedCreateNestedManyWithoutUserInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchUncheckedCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.StudentBatchUncheckedCreateNestedManyWithoutStudentInput
+  markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
 }
 
 export type UserCreateOrConnectWithoutPasswordSetupTokensInput = {
@@ -1159,6 +1631,9 @@ export type UserUpdateWithoutPasswordSetupTokensInput = {
   emailOtps?: Prisma.EmailOtpUpdateManyWithoutUserNestedInput
   passwordResetOtps?: Prisma.PasswordResetOtpUpdateManyWithoutUserNestedInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordSetupTokensInput = {
@@ -1181,6 +1656,9 @@ export type UserUncheckedUpdateWithoutPasswordSetupTokensInput = {
   emailOtps?: Prisma.EmailOtpUncheckedUpdateManyWithoutUserNestedInput
   passwordResetOtps?: Prisma.PasswordResetOtpUncheckedUpdateManyWithoutUserNestedInput
   emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchUncheckedUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.StudentBatchUncheckedUpdateManyWithoutStudentNestedInput
+  markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
 }
 
 
@@ -1194,6 +1672,9 @@ export type UserCountOutputType = {
   passwordResetOtps: number
   emailVerificationTokens: number
   passwordSetupTokens: number
+  teachingBatches: number
+  enrollments: number
+  markedAttendances: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1202,6 +1683,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   passwordResetOtps?: boolean | UserCountOutputTypeCountPasswordResetOtpsArgs
   emailVerificationTokens?: boolean | UserCountOutputTypeCountEmailVerificationTokensArgs
   passwordSetupTokens?: boolean | UserCountOutputTypeCountPasswordSetupTokensArgs
+  teachingBatches?: boolean | UserCountOutputTypeCountTeachingBatchesArgs
+  enrollments?: boolean | UserCountOutputTypeCountEnrollmentsArgs
+  markedAttendances?: boolean | UserCountOutputTypeCountMarkedAttendancesArgs
 }
 
 /**
@@ -1249,6 +1733,27 @@ export type UserCountOutputTypeCountPasswordSetupTokensArgs<ExtArgs extends runt
   where?: Prisma.PasswordSetupTokenWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTeachingBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BatchWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountEnrollmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentBatchWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMarkedAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AttendanceWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1271,6 +1776,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   passwordResetOtps?: boolean | Prisma.User$passwordResetOtpsArgs<ExtArgs>
   emailVerificationTokens?: boolean | Prisma.User$emailVerificationTokensArgs<ExtArgs>
   passwordSetupTokens?: boolean | Prisma.User$passwordSetupTokensArgs<ExtArgs>
+  teachingBatches?: boolean | Prisma.User$teachingBatchesArgs<ExtArgs>
+  enrollments?: boolean | Prisma.User$enrollmentsArgs<ExtArgs>
+  markedAttendances?: boolean | Prisma.User$markedAttendancesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1335,6 +1843,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   passwordResetOtps?: boolean | Prisma.User$passwordResetOtpsArgs<ExtArgs>
   emailVerificationTokens?: boolean | Prisma.User$emailVerificationTokensArgs<ExtArgs>
   passwordSetupTokens?: boolean | Prisma.User$passwordSetupTokensArgs<ExtArgs>
+  teachingBatches?: boolean | Prisma.User$teachingBatchesArgs<ExtArgs>
+  enrollments?: boolean | Prisma.User$enrollmentsArgs<ExtArgs>
+  markedAttendances?: boolean | Prisma.User$markedAttendancesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1348,6 +1859,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     passwordResetOtps: Prisma.$PasswordResetOtpPayload<ExtArgs>[]
     emailVerificationTokens: Prisma.$EmailVerificationTokenPayload<ExtArgs>[]
     passwordSetupTokens: Prisma.$PasswordSetupTokenPayload<ExtArgs>[]
+    teachingBatches: Prisma.$BatchPayload<ExtArgs>[]
+    enrollments: Prisma.$StudentBatchPayload<ExtArgs>[]
+    markedAttendances: Prisma.$AttendancePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1764,6 +2278,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   passwordResetOtps<T extends Prisma.User$passwordResetOtpsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetOtpsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetOtpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   emailVerificationTokens<T extends Prisma.User$emailVerificationTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$emailVerificationTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmailVerificationTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   passwordSetupTokens<T extends Prisma.User$passwordSetupTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordSetupTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordSetupTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  teachingBatches<T extends Prisma.User$teachingBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teachingBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  enrollments<T extends Prisma.User$enrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  markedAttendances<T extends Prisma.User$markedAttendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$markedAttendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2318,6 +2835,78 @@ export type User$passwordSetupTokensArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.PasswordSetupTokenScalarFieldEnum | Prisma.PasswordSetupTokenScalarFieldEnum[]
+}
+
+/**
+ * User.teachingBatches
+ */
+export type User$teachingBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Batch
+   */
+  select?: Prisma.BatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Batch
+   */
+  omit?: Prisma.BatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BatchInclude<ExtArgs> | null
+  where?: Prisma.BatchWhereInput
+  orderBy?: Prisma.BatchOrderByWithRelationInput | Prisma.BatchOrderByWithRelationInput[]
+  cursor?: Prisma.BatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BatchScalarFieldEnum | Prisma.BatchScalarFieldEnum[]
+}
+
+/**
+ * User.enrollments
+ */
+export type User$enrollmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentBatch
+   */
+  select?: Prisma.StudentBatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudentBatch
+   */
+  omit?: Prisma.StudentBatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentBatchInclude<ExtArgs> | null
+  where?: Prisma.StudentBatchWhereInput
+  orderBy?: Prisma.StudentBatchOrderByWithRelationInput | Prisma.StudentBatchOrderByWithRelationInput[]
+  cursor?: Prisma.StudentBatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentBatchScalarFieldEnum | Prisma.StudentBatchScalarFieldEnum[]
+}
+
+/**
+ * User.markedAttendances
+ */
+export type User$markedAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Attendance
+   */
+  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Attendance
+   */
+  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AttendanceInclude<ExtArgs> | null
+  where?: Prisma.AttendanceWhereInput
+  orderBy?: Prisma.AttendanceOrderByWithRelationInput | Prisma.AttendanceOrderByWithRelationInput[]
+  cursor?: Prisma.AttendanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AttendanceScalarFieldEnum | Prisma.AttendanceScalarFieldEnum[]
 }
 
 /**

@@ -42,10 +42,12 @@ import {
   Search,
   Users,
   X,
+  IdCard,
 } from "lucide-react";
 
 interface Student {
   id: string;
+  studentId: string | null;
   firstName: string;
   lastName: string;
   email: string;
@@ -283,10 +285,8 @@ export default function StudentsPage() {
           "Student created successfully. Verification invitation sent."
       );
 
-      // Refresh the student directory.
       setPage(0);
       await fetchStudents();
-
     } catch (err) {
       setFormError(
         err instanceof Error
@@ -435,7 +435,7 @@ export default function StudentsPage() {
           <TextField
             fullWidth
             size="small"
-            placeholder="Search name, email or phone..."
+            placeholder="Search name, email, phone or Student ID..."
             value={search}
             onChange={handleSearchChange}
             InputProps={{
@@ -481,11 +481,15 @@ export default function StudentsPage() {
         }}
       >
         <TableContainer sx={{ overflowX: "auto" }}>
-          <Table sx={{ minWidth: 850 }}>
+          <Table sx={{ minWidth: 950 }}>
             <TableHead>
               <TableRow sx={{ bgcolor: "#F8FAFC" }}>
                 <TableCell sx={{ fontWeight: 700 }}>
                   Student
+                </TableCell>
+
+                <TableCell sx={{ fontWeight: 700 }}>
+                  Student ID
                 </TableCell>
 
                 <TableCell sx={{ fontWeight: 700 }}>
@@ -512,20 +516,17 @@ export default function StudentsPage() {
             <TableBody>
               {loading ? (
                 <TableRow>
-                  <TableCell colSpan={5} align="center">
+                  <TableCell colSpan={6} align="center">
                     <CircularProgress size={28} sx={{ my: 4 }} />
                   </TableCell>
                 </TableRow>
               ) : students.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={5} align="center">
+                  <TableCell colSpan={6} align="center">
                     <Box py={5}>
                       <Users size={35} color="#94A3B8" />
 
-                      <Typography
-                        color="text.secondary"
-                        mt={1}
-                      >
+                      <Typography color="text.secondary" mt={1}>
                         No students found.
                       </Typography>
                     </Box>
@@ -567,10 +568,28 @@ export default function StudentsPage() {
                             variant="caption"
                             color="text.secondary"
                           >
-                            ID: {student.id}
+                            {student.email}
                           </Typography>
                         </Box>
                       </Stack>
+                    </TableCell>
+
+                    <TableCell>
+                      <Chip
+                        icon={<IdCard size={15} />}
+                        label={student.studentId || "Not assigned"}
+                        size="small"
+                        sx={{
+                          fontWeight: 700,
+                          color: student.studentId
+                            ? "#1D4ED8"
+                            : "#64748B",
+                          bgcolor: student.studentId
+                            ? "#EFF6FF"
+                            : "#F1F5F9",
+                          borderRadius: 1.5,
+                        }}
+                      />
                     </TableCell>
 
                     <TableCell>
@@ -612,9 +631,7 @@ export default function StudentsPage() {
                     <TableCell align="center">
                       <IconButton
                         size="small"
-                        onClick={() =>
-                          setSelectedStudent(student)
-                        }
+                        onClick={() => setSelectedStudent(student)}
                         sx={{
                           color: "#2563EB",
                           bgcolor: "#EAF0FF",
@@ -656,10 +673,7 @@ export default function StudentsPage() {
         fullWidth
         maxWidth="sm"
       >
-        <Box
-          component="form"
-          onSubmit={handleAddStudent}
-        >
+        <Box component="form" onSubmit={handleAddStudent}>
           <DialogTitle>
             <Stack
               direction="row"
@@ -692,9 +706,7 @@ export default function StudentsPage() {
           <DialogContent>
             <Stack spacing={2.5} pt={1}>
               {formError && (
-                <Alert severity="error">
-                  {formError}
-                </Alert>
+                <Alert severity="error">{formError}</Alert>
               )}
 
               <TextField
@@ -806,9 +818,7 @@ export default function StudentsPage() {
                   Student Details
                 </Typography>
 
-                <IconButton
-                  onClick={() => setSelectedStudent(null)}
-                >
+                <IconButton onClick={() => setSelectedStudent(null)}>
                   <X size={20} />
                 </IconButton>
               </Stack>
@@ -840,12 +850,19 @@ export default function StudentsPage() {
                       {selectedStudent.lastName}
                     </Typography>
 
-                    <Typography
-                      color="text.secondary"
-                      fontSize={13}
-                    >
-                      Student ID: {selectedStudent.id}
-                    </Typography>
+                    <Chip
+                      icon={<IdCard size={15} />}
+                      label={
+                        selectedStudent.studentId || "ID not assigned"
+                      }
+                      size="small"
+                      sx={{
+                        mt: 0.5,
+                        fontWeight: 700,
+                        color: "#1D4ED8",
+                        bgcolor: "#EFF6FF",
+                      }}
+                    />
                   </Box>
                 </Stack>
 
@@ -939,23 +956,16 @@ export default function StudentsPage() {
 
                   <Chip
                     label={
-                      selectedStudent.isActive
-                        ? "Active"
-                        : "Inactive"
+                      selectedStudent.isActive ? "Active" : "Inactive"
                     }
                     size="small"
                     color={
-                      selectedStudent.isActive
-                        ? "success"
-                        : "error"
+                      selectedStudent.isActive ? "success" : "error"
                     }
                   />
                 </Stack>
 
-                <Stack
-                  direction="row"
-                  justifyContent="flex-end"
-                >
+                <Stack direction="row" justifyContent="flex-end">
                   <Button
                     variant="contained"
                     onClick={() => setSelectedStudent(null)}

@@ -22,9 +22,40 @@ enum ApprovalStatus {
   REJECTED
 }
 
+// Course duration units
+enum CourseDurationUnit {
+  DAYS
+  WEEKS
+  MONTHS
+}
+
+// Batch status
+enum BatchStatus {
+  PLANNED
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+// Student enrollment status
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  WITHDRAWN
+}
+
+// Attendance status
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+// User model
 model User {
   id              String         @id @default(cuid())
-  studentId String? @unique
+  studentId       String?        @unique
   firstName       String
   lastName        String
   email           String         @unique
@@ -37,11 +68,15 @@ model User {
   rejectionReason String?
   reviewedAt      DateTime?
 
-  sessions                  Session[]
-  emailOtps                 EmailOtp[]
-  passwordResetOtps         PasswordResetOtp[]
-  emailVerificationTokens   EmailVerificationToken[]
-  passwordSetupTokens       PasswordSetupToken[]
+  sessions                Session[]
+  emailOtps               EmailOtp[]
+  passwordResetOtps       PasswordResetOtp[]
+  emailVerificationTokens EmailVerificationToken[]
+  passwordSetupTokens     PasswordSetupToken[]
+
+  teachingBatches   Batch[]        @relation("BatchTeacher")
+  enrollments       StudentBatch[]
+  markedAttendances Attendance[]   @relation("AttendanceMarkedBy")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -49,6 +84,118 @@ model User {
   @@index([role])
   @@index([approvalStatus])
   @@map("users")
+}
+
+// Course model
+model Course {
+  id          String  @id @default(cuid())
+  name        String
+  code        String  @unique
+  description String?
+
+  duration     Int
+  durationUnit CourseDurationUnit @default(MONTHS)
+
+  fees     Decimal @db.Decimal(10, 2)
+  isActive Boolean @default(true)
+
+  batches Batch[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([name])
+  @@index([isActive])
+  @@map("courses")
+}
+
+// Batch model
+model Batch {
+  id          String  @id @default(cuid())
+  name        String
+  code        String  @unique
+  description String?
+
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+
+  teacherId String?
+  teacher   User?   @relation("BatchTeacher", fields: [teacherId], references: [id], onDelete: SetNull)
+
+  startDate DateTime
+  endDate   DateTime
+
+  startTime String
+  endTime   String
+
+  daysOfWeek String[] @default([])
+
+  capacity Int
+  status   BatchStatus @default(PLANNED)
+
+  enrollments StudentBatch[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([courseId])
+  @@index([teacherId])
+  @@index([status])
+  @@index([startDate, endDate])
+  @@map("batches")
+}
+
+// Student enrollment in a batch
+model StudentBatch {
+  id String @id @default(cuid())
+
+  studentId String
+  student   User   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  batchId String
+  batch   Batch  @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  status EnrollmentStatus @default(ACTIVE)
+
+  enrolledAt  DateTime  @default(now())
+  completedAt DateTime?
+
+  attendances Attendance[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([studentId, batchId])
+  @@index([studentId])
+  @@index([batchId])
+  @@index([status])
+  @@map("student_batches")
+}
+
+// Attendance records
+model Attendance {
+  id String @id @default(cuid())
+
+  studentBatchId String
+  studentBatch   StudentBatch @relation(fields: [studentBatchId], references: [id], onDelete: Cascade)
+
+  attendanceDate DateTime         @db.Date
+  status         AttendanceStatus
+  remarks        String?
+
+  markedById String
+  markedBy   User   @relation("AttendanceMarkedBy", fields: [markedById], references: [id], onDelete: Restrict)
+
+  markedAt DateTime @default(now())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([studentBatchId, attendanceDate])
+  @@index([attendanceDate])
+  @@index([status])
+  @@index([markedById])
+  @@map("attendances")
 }
 
 // Password reset OTP
@@ -137,6 +284,7 @@ model PasswordSetupToken {
   @@map("password_setup_tokens")
 }
 
+// Student ID sequence
 model StudentIdSequence {
   id        Int      @id @default(1)
   nextValue Int      @default(1001)
